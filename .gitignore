@@ -1,0 +1,5 @@
+/target/
+# El programa compilado y el perfil del usuario, con sus cookies e historial.
+/programa/
+*.lnk
+/LEEME.md

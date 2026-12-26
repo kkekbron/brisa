@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Brisa</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-atras" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></symbol>
+  <symbol id="i-adelante" viewBox="0 0 20 20"><path d="M8 4.5 13.5 10 8 15.5"/></symbol>
+  <symbol id="i-recargar" viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9M15.5 3.5v3.3h-3.3"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 20 20"><path d="M10 2.8 4.2 5v4.6c0 3.6 2.4 6.2 5.8 7.6 3.400-1.400 5.800-4 5.800-7.600V5z"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 20 20"><path d="m10 3.200 2.100 4.300 4.700.7-3.400 3.300.8 4.700-4.200-2.200-4.200 2.200.8-4.700-3.400-3.300 4.700-.7z"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 20 20"><path d="M10 3.500v8.500m-3.500-3.300L10 12.200l3.500-3.500M4.500 16h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 20 20"><path d="M4 8v4h2.500L10 15V5L6.500 8zM12.800 7.500a3.500 3.500 0 0 1 0 5"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 20 20"><path d="M4 8v4h2.500L10 15V5L6.500 8zM13 8l4 4m0-4-4 4"/></symbol>
+  <symbol id="i-mundo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.500"/><path d="M3.500 10h13M10 3.500c4 4 4 9 0 13-4-4-4-9 0-13"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="m12.800 12.800 3.700 3.700"/></symbol>
+</svg>
+
+<header id="marco">
+  <div id="pestanas">
+    <div id="lista" role="tablist" aria-label="Pestañas"></div>
+    <button id="nueva" class="icono" title="Nueva pestaña (Ctrl+T)" aria-label="Nueva pestaña"><svg><use href="#i-mas"/></svg></button>
+    <div id="ventana">
+      <button data-v="minimizar" aria-label="Minimizar"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></button>
+      <button data-v="maximizar" aria-label="Maximizar"><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></button>
+      <button data-v="cerrar" aria-label="Cerrar ventana"><svg viewBox="0 0 10 10"><path d="m0 0 10 10M10 0 0 10"/></svg></button>
+    </div>
+  </div>
+  <div id="barra">
+    <button id="atras" class="icono" title="Atrás (Alt+←)" aria-label="Atrás"><svg><use href="#i-atras"/></svg></button>
+    <button id="adelante" class="icono" title="Adelante (Alt+→)" aria-label="Adelante"><svg><use href="#i-adelante"/></svg></button>
+    <button id="recargar" class="icono" title="Recargar (Ctrl+R)" aria-label="Recargar"><svg><use href="#i-recargar"/></svg></button>
+    <form id="caja">
+      <button type="button" id="escudo" aria-label="Protección"><svg><use href="#i-escudo"/></svg><span id="cuenta"></span></button>
+      <span id="inseguro" hidden>No segura</span>
+      <input id="direccion" type="text" autocomplete="off" spellcheck="false" placeholder="Busca o escribe una dirección" aria-label="Dirección o búsqueda" aria-controls="sugerencias">
+      <button type="button" id="estrella" aria-label="Guardar en favoritos" title="Favorito (Ctrl+D)"><svg><use href="#i-estrella"/></svg></button>
+    </form>
+    <button id="menu" class="icono" title="Menú" aria-label="Menú"><svg><use href="#i-menu"/></svg></button>
+  </div>
+  <div id="franja" hidden></div>
+</header>
+
+<main id="hueco">
+  <section id="inicio" hidden>
+    <h1 id="tituloInicio"></h1>
+    <form id="cajaInicio">
+      <svg><use href="#i-lupa"/></svg>
+      <input id="busqueda" type="text" autocomplete="off" spellcheck="false" aria-label="Buscar o escribir una dirección">
+    </form>
+    <div id="accesos"></div>
+    <p id="resumen"></p>
+  </section>
+  <section id="error" hidden>
+    <h1 id="errorTitulo"></h1>
+    <p id="errorTexto"></p>
+    <div class="fila"><button id="reintentar" class="boton principal">Reintentar</button><button id="continuar" class="boton">Continuar de todos modos</button></div>
+    <code id="errorCodigo"></code>
+  </section>
+</main>
+
+<ul id="sugerencias" role="listbox" aria-label="Sugerencias" hidden></ul>
+<aside id="panel" hidden aria-live="polite"></aside>
+<script src="puente.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

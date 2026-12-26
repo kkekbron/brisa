@@ -1,0 +1,8 @@
+# Compila sin Visual Studio: usa el enlazador y las librerías que trae Rust.
+[build]
+target = "x86_64-pc-windows-gnullvm"
+
+[target.x86_64-pc-windows-gnullvm]
+linker = "rust-lld"
+# enlace/libadvapi32.a está vacía a propósito: webview2-com-sys la pide, pero no usa nada de ella.
+rustflags = ["-Clinker-flavor=ld.lld", "-Clink-self-contained=yes", "-Lnative=enlace"]

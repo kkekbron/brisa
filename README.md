@@ -29,11 +29,19 @@ Es memoria física privada medida en un solo equipo. El método, sus límites y 
 
 ## Instalar
 
-Se compila desde el código. Necesitas:
+Necesitas Windows 11 de 64 bits (x64), que ya incluye WebView2. En otras versiones no está probado.
 
-- Windows 11 de 64 bits (x64). En otras versiones no está probado.
-- [Rust](https://rustup.rs), instalado con `rustup`. No hace falta Visual Studio: si el instalador lo ofrece, puedes omitirlo.
-- WebView2, que Windows 11 ya incluye.
+1. Descarga el zip de la [última versión](https://github.com/kkekbron/brisa/releases/latest).
+2. Descomprímelo completo en una carpeta tuya, por ejemplo `Documentos\Brisa`.
+3. Abre `brisa.exe`. Deja `WebView2Loader.dll` a su lado.
+
+El programa no está firmado, así que Windows puede mostrar un aviso al abrirlo. La página de descarga incluye la huella SHA-256 para comprobar el zip.
+
+El historial, los favoritos y las cookies quedan en la carpeta `perfil`, al lado del programa. **No compartas esa carpeta.** Brisa no se actualiza solo: para cambiar de versión, ciérralo y reemplaza los archivos sin tocar `perfil`. Para desinstalar, borra la carpeta.
+
+## Compilar
+
+Necesitas [Rust](https://rustup.rs), instalado con `rustup`. No hace falta Visual Studio: si el instalador lo ofrece, puedes omitirlo.
 
 Descarga el repositorio, abre PowerShell en su carpeta y ejecuta:
 
@@ -42,8 +50,6 @@ powershell -ExecutionPolicy Bypass -File .\compilar.ps1
 ```
 
 La primera vez, `rustup` descarga la versión de Rust que usa el proyecto. Al terminar, abre `programa\brisa.exe`. Para moverlo a otra carpeta, lleva también `WebView2Loader.dll`.
-
-El historial, los favoritos y las cookies quedan en `programa\perfil`. **No compartas esa carpeta.** Para desinstalar, borra la carpeta del proyecto.
 
 ## Privacidad: lo que conviene saber
 
